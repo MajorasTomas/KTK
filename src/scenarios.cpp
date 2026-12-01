@@ -128,11 +128,11 @@ bool checkIsVectorTextCorrectFormat(const string& text, int length) {
 void Scenarios::runVectorScenario() {
     while(true) {
         string messageText;
-        cout<<"Iveskite dvejetaini "<<linearCode.getK()<<" simboliu ilgio pranesima: "<<endl;
+        cout<<"Įveskite dvejetainį "<<linearCode.getK()<<" simbolių ilgio pranešimą: "<<endl;
         cin>>messageText;
         cout<<endl;
         if(!checkIsVectorTextCorrectFormat(messageText, linearCode.getK())){
-            cout<<"Pranesimas turi buti "<<linearCode.getK()<<" simboliu ilgio dvejetainis vektorius"<<endl;
+            cout<<"Pranešimas turi buti "<<linearCode.getK()<<" simbolių ilgio dvejetainis vektorius"<<endl;
             continue;
         }
         vector<int> message = stringToVector(messageText);
@@ -143,8 +143,8 @@ void Scenarios::runVectorScenario() {
 
         vector<int> mistakesIndexes = findMistakesIndexes(encodedVector, sentVector);
 
-        cout<<"Pranesimas "<<messageText<<" uzkoduotas vektoriumi "<<encodedVectorText<<endl;
-        cout<<"Is kanalo isejo vektorius: "<<sentVectorText<<" , padarytos "<<mistakesIndexes.size()<<" klaidos";
+        cout<<"Pranešimas "<<messageText<<" uzkoduotas vektoriumi "<<encodedVectorText<<endl;
+        cout<<"Iš kanalo išėjo vektorius: "<<sentVectorText<<" , padarytos "<<mistakesIndexes.size()<<" klaidos";
 
         if(mistakesIndexes.size() > 0) {
             cout<<", pozicijose: ";
@@ -155,14 +155,14 @@ void Scenarios::runVectorScenario() {
         cout<<endl;
         
         string changedVectorText;
-        cout<<"Ar norite pakeisti issiusta vektoriu? Jei taip, iveskite "<<linearCode.getN()<<" simboliu ilgio dvejetaini vektoriu. Jei ne, iveskite bet koki kita teksta: "<<endl;
+        cout<<"Ar norite pakeisti išsiųstą vektorių? Jei taip, iveskite "<<linearCode.getN()<<" simboliu ilgio dvejetaini vektoriu. Jei ne, iveskite bet koki kita teksta: "<<endl;
         cin>>changedVectorText;
         cout<<endl;
         if(checkIsVectorTextCorrectFormat(changedVectorText, linearCode.getN())) {
             sentVector = stringToVector(changedVectorText);
-            cout<<"Issiustas vektorius pakeistas i: "<<changedVectorText<<endl;
+            cout<<"Išsiųstas vektorius pakeistas į: "<<changedVectorText<<endl;
         } else {
-            cout<<"Issiustas vektorius nepakeistas"<<endl;
+            cout<<"Išsiųstas vektorius nepakeistas"<<endl;
         }
 
         vector<int> decodedVector = linearCode.decodeVector(sentVector);
@@ -171,14 +171,14 @@ void Scenarios::runVectorScenario() {
 
         vector<int> decodedMessage = linearCode.decodeVectorToMessage(decodedVector);
         string decodedMessageText = vectorToString(decodedMessage);
-        cout<<"Dekoduotas pranesimas: "<<decodedMessageText<<endl;
+        cout<<"Dekoduotas pranešimas: "<<decodedMessageText<<endl;
         break;
     }    
 }
 
 void Scenarios::runTextScenario() {
     string text;
-    cout<<"Iveskite teksta (gali buti kelios eilutes). Baige iveskite tuscia eilute:"<<endl;
+    cout<<"Įveskite tekstą (gali buti kelios eilutes). Baigę, įveskite tuščią eilutę:"<<endl;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     string line;
     bool firstLine = true;
@@ -202,12 +202,18 @@ void Scenarios::runTextScenario() {
     cout<<textWithCode<<endl;
 }
 
-void Scenarios::runImageScenario() {}
+void Scenarios::runImageScenario() {
+    string path;
+    while(true) {
+        cout<<"Įveskite nuotraukos adresą jūsų kompiuteryje: ";
+        cin>>path;
+    }
+}
 
 void Scenarios::runScenarios() {
     string choice;
     while(true) {
-        cout<<"Iveskite kuri scenariju (1, 2 ar 3) vykdyti. Norint nutraukti scenarijus, spauskite bet koki kita simboli: ";
+        cout<<"Įveskite, kurį scenarijų (1, 2 ar 3) norite vykdyti. Norint nutraukti scenarijus, spauskite bet kokį kitą simboli: ";
         cin>>choice;
         cout<<endl;
 
