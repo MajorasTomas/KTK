@@ -72,17 +72,17 @@ vector<int> LinearCode::decodeVector(const vector<int>& V) {
     vector<int> decodedVector = V;
     vector<int> syndrome = calculateSyndrome(decodedVector);
     int weight = syndromeTable[syndrome];
-    while(weight > 0) {
-        for(int i=0; i<n; i++) {
-            vector<int> tempDecodedVector = decodedVector;
-            tempDecodedVector[i] = (tempDecodedVector[i] + 1) % 2;
-            vector<int> tempSyndrome = calculateSyndrome(tempDecodedVector);
-            int tempWeight = syndromeTable[tempSyndrome];
-            if(weight > tempWeight) {
-                decodedVector = tempDecodedVector;
-                weight = tempWeight;
-                break;
-            }
+    for(int i=0; i<n; i++) {
+        vector<int> tempDecodedVector = decodedVector;
+        tempDecodedVector[i] = (tempDecodedVector[i] + 1) % 2;
+        vector<int> tempSyndrome = calculateSyndrome(tempDecodedVector);
+        int tempWeight = syndromeTable[tempSyndrome];
+        if(weight > tempWeight) {
+            decodedVector = tempDecodedVector;
+            weight = tempWeight;
+        }
+        if(weight == 0) {
+            break;
         }
     } 
     return decodedVector;

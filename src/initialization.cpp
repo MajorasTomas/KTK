@@ -61,9 +61,24 @@ void Initialization::inputA() {
 void Initialization::inputEp() {
     while(true){
         cout<<"Iveskite simbolio iskraipymo kanalu tikimybe ep (0 <= ep <= 1): ";
-        cin>>ep;
+        string input;
+        cin>>input;
         cout<<endl;
-        if(ep >= 0 && ep <= 1) break;
+
+        for(auto& symbol : input) {
+            if(symbol == ',') symbol = '.';
+        }
+
+        try {
+            size_t parsedLength = 0;
+            double value = stod(input, &parsedLength);
+            if(parsedLength == input.length() && value >= 0 && value <= 1) {
+                ep = value;
+                break;
+            }
+        } catch(...) {}
+
+        cout<<"Neteisinga reiksme. ep turi buti skaicius nuo 0 iki 1 (pvz. 0.05 arba 0,05)"<<endl;
     }
 }
 

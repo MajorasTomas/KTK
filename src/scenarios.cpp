@@ -178,21 +178,28 @@ void Scenarios::runVectorScenario() {
 
 void Scenarios::runTextScenario() {
     string text;
-    cout<<"Iveskite teksta: ";
+    cout<<"Iveskite teksta (gali buti kelios eilutes). Baige iveskite tuscia eilute:"<<endl;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    getline(cin, text);
+    string line;
+    bool firstLine = true;
+    while(getline(cin, line) && !line.empty()) {
+        if(!firstLine) {
+            text += '\n';
+        }
+        text += line;
+        firstLine = false;
+    }
     cout<<endl;
     vector<int> textBits = textToBits(text);
-    cout<<"Rezultatas, siunciant kanalu nekoduojant: ";
+    cout<<"Rezultatas, siunčiant kanalu nekoduojant: "<<endl;
     vector<int> bitsWithoutCode = sendBitsWithoutCode(textBits);
     string textWithoutCode = bitsToText(bitsWithoutCode);
-    cout<<textWithoutCode;
+    cout<<textWithoutCode<<endl;
     cout<<endl;
-    cout<<"Rezultatas, siunciant kanalu koduojant: ";
+    cout<<"Rezultatas, siunčiant kanalu koduojant: "<<endl;
     vector<int> bitsWithCode = sendBitsWithCode(textBits);
     string textWithCode = bitsToText(bitsWithCode);
-    cout<<textWithCode;
-    cout<<endl;
+    cout<<textWithCode<<endl;
 }
 
 void Scenarios::runImageScenario() {}
