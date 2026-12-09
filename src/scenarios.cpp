@@ -1,4 +1,7 @@
 #include "../include/scenarios.h"
+#include <windows.h>
+#include <fstream>
+#include <iterator>
 #include <iostream>
 #include <limits>
 
@@ -144,7 +147,7 @@ void Scenarios::runVectorScenario() {
         vector<int> mistakesIndexes = findMistakesIndexes(encodedVector, sentVector);
 
         cout<<"Pranešimas "<<messageText<<" uzkoduotas vektoriumi "<<encodedVectorText<<endl;
-        cout<<"Iš kanalo išėjo vektorius: "<<sentVectorText<<" , padarytos "<<mistakesIndexes.size()<<" klaidos";
+        cout<<"Iš kanalo išėjo vektorius: "<<sentVectorText<<", padarytos "<<mistakesIndexes.size()<<" klaidos";
 
         if(mistakesIndexes.size() > 0) {
             cout<<", pozicijose: ";
@@ -204,9 +207,52 @@ void Scenarios::runTextScenario() {
 
 void Scenarios::runImageScenario() {
     string path;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     while(true) {
         cout<<"Įveskite nuotraukos adresą jūsų kompiuteryje: ";
-        cin>>path;
+        getline(cin, path);
+        if(path.size() >= 2 && path.front() == '"' && path.back() == '"') {
+            path = path.substr(1, path.size() - 2);
+        }
+        ifstream file(path, ios::binary);
+        if(!file) {
+            cout<<"Nepavyko atidaryti failo"<<endl;
+            continue;
+        }
+        string bytes((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
+        if(bytes.size() < 54 || bytes[0] != 'B' || bytes[1] != 'M') { 
+            cout<<"Failas nėra BMP formato"<<endl;
+            continue;
+        }
+        int bitsPerPixel = (unsigned char)bytes[28] + (unsigned char)bytes[29] * 256;
+        if(bitsPerPixel != 24) { 
+            cout<<"Failas nėra 24-ių bitų"<<endl;
+            continue;
+        }
+        int pixelOffset = (unsigned char)bytes[10]
+                + (unsigned char)bytes[11] * 256
+                + (unsigned char)bytes[12] * 65536
+                + (unsigned char)bytes[13] * 16777216;
+        string header = bytes.substr(0, pixelOffset);
+        string pixels = bytes.substr(pixelOffset);
+        vector<int> pixelBits = textToBits(pixels);
+        string pixelsWithoutCode = bitsToText(sendBitsWithoutCode(pixelBits));
+        string pixelsWithCode = bitsToText(sendBitsWithCode(pixelBits));
+        string basePath = path.substr(0, path.size() - 4);
+        string pathWithoutCode = basePath + "_be_kodo.bmp";
+        string pathWithCode    = basePath + "_su_kodu.bmp";
+        ofstream outWithoutCode(pathWithoutCode, ios::binary);
+        outWithoutCode.write(header.data(), header.size());
+        outWithoutCode.write(pixelsWithoutCode.data(), pixelsWithoutCode.size());
+        outWithoutCode.close();
+        ofstream outWithCode(pathWithCode, ios::binary);
+        outWithCode.write(header.data(), header.size());
+        outWithCode.write(pixelsWithCode.data(), pixelsWithCode.size());
+        outWithCode.close();
+        ShellExecuteA(NULL, "open", path.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        ShellExecuteA(NULL, "open", pathWithoutCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        ShellExecuteA(NULL, "open", pathWithCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        break;
     }
 }
 

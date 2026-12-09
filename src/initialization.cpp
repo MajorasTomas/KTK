@@ -55,6 +55,7 @@ void Initialization::inputA() {
                 A.push_back(row);
             }
         }
+        cout<<endl;
     }
 }
 
@@ -113,7 +114,8 @@ void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode)
 }
 
 void Initialization::printChannelInitializationStatus(Channel& channel) {
-    cout<<"Tikimybe, jog is jusu kanalo iseis klaidingas simbolis yra: "<< channel.getEp() <<endl;
+    cout<<"Tikimybe, jog is jusu kanalo iseis klaidingas simbolis yra: "<< channel.getEp() << endl;
+    cout<<endl;
 }
 
 LinearCode Initialization::initializeLinearCode() {
