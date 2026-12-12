@@ -158,7 +158,7 @@ void Scenarios::runVectorScenario() {
         cout<<endl;
         
         string changedVectorText;
-        cout<<"Ar norite pakeisti išsiųstą vektorių? Jei taip, iveskite "<<linearCode.getN()<<" simboliu ilgio dvejetaini vektoriu. Jei ne, iveskite bet koki kita teksta: "<<endl;
+        cout<<"Ar norite pakeisti išsiųstą vektorių? Jei taip, iveskite naują "<<linearCode.getN()<<" simboliu ilgio dvejetaini vektoriu. Jei ne, iveskite bet koki kita teksta: "<<endl;
         cin>>changedVectorText;
         cout<<endl;
         if(checkIsVectorTextCorrectFormat(changedVectorText, linearCode.getN())) {
@@ -168,6 +168,11 @@ void Scenarios::runVectorScenario() {
             cout<<"Išsiųstas vektorius nepakeistas"<<endl;
         }
 
+        cout<<"Išsiųstas pranešimas: "<<messageText<<endl;
+        cout<<"Išsiųstas vektorius: "<<sentVectorText<<endl;
+        if(checkIsVectorTextCorrectFormat(changedVectorText, linearCode.getN())) {
+        cout<<"Pakeistas vektorius: "<<changedVectorText<<endl;
+        }
         vector<int> decodedVector = linearCode.decodeVector(sentVector);
         string decodedVectorText = vectorToString(decodedVector);
         cout<<"Dekoduotas vektorius: "<<decodedVectorText<<endl;
@@ -175,13 +180,14 @@ void Scenarios::runVectorScenario() {
         vector<int> decodedMessage = linearCode.decodeVectorToMessage(decodedVector);
         string decodedMessageText = vectorToString(decodedMessage);
         cout<<"Dekoduotas pranešimas: "<<decodedMessageText<<endl;
+        cout<<endl;
         break;
     }    
 }
 
 void Scenarios::runTextScenario() {
     string text;
-    cout<<"Įveskite tekstą (gali buti kelios eilutes). Baigę, įveskite tuščią eilutę:"<<endl;
+    cout<<"Įveskite tekstą (gali buti kelios eilutės). Baigę, įveskite tuščią eilutę:"<<endl;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     string line;
     bool firstLine = true;
@@ -193,6 +199,9 @@ void Scenarios::runTextScenario() {
         firstLine = false;
     }
     cout<<endl;
+    cout<<"Originalus tekstas: "<<endl;
+    cout<<text<<endl;
+    cout<<endl;
     vector<int> textBits = textToBits(text);
     cout<<"Rezultatas, siunčiant kanalu nekoduojant: "<<endl;
     vector<int> bitsWithoutCode = sendBitsWithoutCode(textBits);
@@ -203,6 +212,7 @@ void Scenarios::runTextScenario() {
     vector<int> bitsWithCode = sendBitsWithCode(textBits);
     string textWithCode = bitsToText(bitsWithCode);
     cout<<textWithCode<<endl;
+    cout<<endl;
 }
 
 void Scenarios::runImageScenario() {
@@ -252,6 +262,11 @@ void Scenarios::runImageScenario() {
         ShellExecuteA(NULL, "open", path.c_str(), NULL, NULL, SW_SHOWNORMAL);
         ShellExecuteA(NULL, "open", pathWithoutCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
         ShellExecuteA(NULL, "open", pathWithCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        cout<<endl;
+        cout<<"Originali nuotrauka: "<<path.c_str()<<endl;
+        cout<<"Nuotrauka, siųsta nekoduojant: "<<pathWithoutCode.c_str()<<endl;
+        cout<<"Nuotrauka, siųsta koduojan: "<<pathWithoutCode.c_str()<<endl;
+        cout<<endl;
         break;
     }
 }

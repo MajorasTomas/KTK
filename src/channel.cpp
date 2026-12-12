@@ -5,6 +5,8 @@ using namespace std;
 
 Channel::Channel(double ep) : ep(ep), mt(time(nullptr)) {};
 
+Channel::Channel(double ep, unsigned int seed) : ep(ep), mt(seed) {};
+
 double Channel::getEp() {
     return ep;
 }
