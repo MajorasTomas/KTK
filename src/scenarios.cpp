@@ -1,6 +1,7 @@
 #include "../include/scenarios.h"
 #include <windows.h>
 #include <fstream>
+#include <filesystem>
 #include <iterator>
 #include <iostream>
 #include <limits>
@@ -224,7 +225,7 @@ void Scenarios::runImageScenario() {
         if(path.size() >= 2 && path.front() == '"' && path.back() == '"') {
             path = path.substr(1, path.size() - 2);
         }
-        ifstream file(path, ios::binary);
+        ifstream file(filesystem::u8path(path), ios::binary);
         if(!file) {
             cout<<"Nepavyko atidaryti failo"<<endl;
             continue;
@@ -239,10 +240,14 @@ void Scenarios::runImageScenario() {
             cout<<"Failas nėra 24 bitų BMP"<<endl;
             continue;
         }
-        int pixelOffset = (unsigned char)bytes[10]
-                + (unsigned char)bytes[11] * 256
-                + (unsigned char)bytes[12] * 65536
-                + (unsigned char)bytes[13] * 16777216;
+        unsigned int pixelOffset = (unsigned char)bytes[10]
+                + (unsigned char)bytes[11] * 256u
+                + (unsigned char)bytes[12] * 65536u
+                + (unsigned char)bytes[13] * 16777216u;
+        if(pixelOffset < 54 || pixelOffset > bytes.size()) {
+            cout<<"BMP failo antraštė pažeista"<<endl;
+            continue;
+        }
         string header = bytes.substr(0, pixelOffset);
         string pixels = bytes.substr(pixelOffset);
         vector<int> pixelBits = textToBits(pixels);
@@ -251,17 +256,17 @@ void Scenarios::runImageScenario() {
         string basePath = path.substr(0, path.size() - 4);
         string pathWithoutCode = basePath + "_be_kodo.bmp";
         string pathWithCode    = basePath + "_su_kodu.bmp";
-        ofstream outWithoutCode(pathWithoutCode, ios::binary);
+        ofstream outWithoutCode(filesystem::u8path(pathWithoutCode), ios::binary);
         outWithoutCode.write(header.data(), header.size());
         outWithoutCode.write(pixelsWithoutCode.data(), pixelsWithoutCode.size());
         outWithoutCode.close();
-        ofstream outWithCode(pathWithCode, ios::binary);
+        ofstream outWithCode(filesystem::u8path(pathWithCode), ios::binary);
         outWithCode.write(header.data(), header.size());
         outWithCode.write(pixelsWithCode.data(), pixelsWithCode.size());
         outWithCode.close();
-        ShellExecuteA(NULL, "open", path.c_str(), NULL, NULL, SW_SHOWNORMAL);
-        ShellExecuteA(NULL, "open", pathWithoutCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
-        ShellExecuteA(NULL, "open", pathWithCode.c_str(), NULL, NULL, SW_SHOWNORMAL);
+        ShellExecuteW(NULL, L"open", filesystem::u8path(path).wstring().c_str(), NULL, NULL, SW_SHOWNORMAL);
+        ShellExecuteW(NULL, L"open", filesystem::u8path(pathWithoutCode).wstring().c_str(), NULL, NULL, SW_SHOWNORMAL);
+        ShellExecuteW(NULL, L"open", filesystem::u8path(pathWithCode).wstring().c_str(), NULL, NULL, SW_SHOWNORMAL);
         cout<<endl;
         cout<<"Originali nuotrauka: "<<path.c_str()<<endl;
         cout<<"Nuotrauka, siųsta nekoduojant: "<<pathWithoutCode.c_str()<<endl;
