@@ -30,16 +30,18 @@ void Initialization::inputA() {
         cout<<"Jei norite patys įvesti standartinio pavidalo generuojančios matricos narius, įveskite 1. Jei norite ją sugeneruoti automatiškai, įveskite bet kokį kitą simbolį: ";
         cin>>check;
         if(check == "1") {
-            cout<<"Įveskite standartinio pavidalo generuojančios matricos paskutinių " << n-k << " stulpelių narius (bus imamos įvestų skaičių mod 2 reikšmės)" << endl;
+            cout<<"Įveskite standartinio pavidalo generuojančios matricos paskutinių " << n-k << " stulpelių narius (0 arba 1)" << endl;
             for(int i=0; i<k; i++) {
                 vector<int> row;
                 for(int j=k; j<n; j++) {
-                    int val;
-                    cout<<"Įveskite " << i+1 << "-osios eilutės " << j+1 << "-ąjį narį: ";
-                    cin>>val;
-                    cout<<endl;
-                    val = abs(val % q);
-                    row.push_back(val);
+                    string val;
+                    while(true) {
+                        cout<<"Įveskite " << i+1 << "-osios eilutės " << j+1 << "-ąjį narį: ";
+                        cin>>val;
+                        cout<<endl;
+                        if(val == "0" || val == "1") break;
+                    }
+                    row.push_back(val == "1" ? 1 : 0);
                 }
                 A.push_back(row);
             }
