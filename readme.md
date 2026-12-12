@@ -1,0 +1,5 @@
+- This program implements linear code and simulation of sending it through channel. 
+- Program allows user to perform 3 test scenarios: sending binary vector, sending text of arbitrary size or sending 24 bits BMP image using the linear code they define.
+- To compile program yourself run `g++ src/*.cpp -o main` in the terminal and then run `.\main.exe`
+- Currently only compiles and works on Windows
+- Experiments folder implements testing how efficienct is code at fixing mistakes when 1 <= k <= n <= 15
