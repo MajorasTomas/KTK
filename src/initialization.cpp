@@ -1,6 +1,7 @@
 #include "../include/initialization.h"
 #include "../include/channel.h"
 #include <iostream>
+#include <cstdlib>
 #include <ctime>
 #include <random>
 
@@ -9,18 +10,28 @@ using namespace std;
 void Initialization::inputK() {
     while(true){
         cout<<"Įveskite tiesinio kodo dimensiją k (k > 0): ";
-        cin>>k;
+        string input;
+        cin>>input;
         cout<<endl;
-        if(k > 0) break;
+        int value = atoi(input.c_str());
+        if(to_string(value) == input && value > 0) {
+            k = value;
+            break;
+        }
     }
 }
 
 void Initialization::inputN() {
     while(true){
         cout<<"Įveskite tiesinio kodo ilgį n (n >= k): ";
-        cin>>n;
+        string input;
+        cin>>input;
         cout<<endl;
-        if(n >= k) break;
+        int value = atoi(input.c_str());
+        if(to_string(value) == input && value >= k) {
+            n = value;
+            break;
+        }
     }
 }
 
@@ -72,14 +83,21 @@ void Initialization::inputEp() {
             if(symbol == ',') symbol = '.';
         }
 
-        try {
-            size_t parsedLength = 0;
-            double value = stod(input, &parsedLength);
-            if(parsedLength == input.length() && value >= 0 && value <= 1) {
-                ep = value;
-                break;
+        bool isNumber = true;
+        int dotCount = 0;
+        for(auto symbol : input) {
+            if(symbol == '.') {
+                dotCount++;
+            } else if(symbol < '0' || symbol > '9') {
+                isNumber = false;
             }
-        } catch(...) {}
+        }
+
+        double value = atof(input.c_str());
+        if(isNumber && dotCount <= 1 && input != "." && value >= 0 && value <= 1) {
+            ep = value;
+            break;
+        }
 
         cout<<"Neteisinga reikšmė. ep turi būti skaičius nuo 0 iki 1 (pvz., 0.05 arba 0,05)"<<endl;
     }
