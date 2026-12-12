@@ -135,7 +135,7 @@ void Scenarios::runVectorScenario() {
         cin>>messageText;
         cout<<endl;
         if(!checkIsVectorTextCorrectFormat(messageText, linearCode.getK())){
-            cout<<"Pranešimas turi buti "<<linearCode.getK()<<" simbolių ilgio dvejetainis vektorius"<<endl;
+            cout<<"Pranešimas turi būti "<<linearCode.getK()<<" simbolių ilgio dvejetainis vektorius"<<endl;
             continue;
         }
         vector<int> message = stringToVector(messageText);
@@ -146,11 +146,11 @@ void Scenarios::runVectorScenario() {
 
         vector<int> mistakesIndexes = findMistakesIndexes(encodedVector, sentVector);
 
-        cout<<"Pranešimas "<<messageText<<" uzkoduotas vektoriumi "<<encodedVectorText<<endl;
-        cout<<"Iš kanalo išėjo vektorius: "<<sentVectorText<<", padarytos "<<mistakesIndexes.size()<<" klaidos";
+        cout<<"Pranešimas "<<messageText<<" užkoduotas vektoriumi "<<encodedVectorText<<endl;
+        cout<<"Iš kanalo išėjo vektorius: "<<sentVectorText<<", klaidų skaičius: "<<mistakesIndexes.size();
 
         if(mistakesIndexes.size() > 0) {
-            cout<<", pozicijose: ";
+            cout<<", klaidų pozicijos: ";
             for(auto index : mistakesIndexes) {
                 cout<<index+1<<" ";  
             }
@@ -158,7 +158,7 @@ void Scenarios::runVectorScenario() {
         cout<<endl;
         
         string changedVectorText;
-        cout<<"Ar norite pakeisti išsiųstą vektorių? Jei taip, iveskite naują "<<linearCode.getN()<<" simboliu ilgio dvejetaini vektoriu. Jei ne, iveskite bet koki kita teksta: "<<endl;
+        cout<<"Ar norite pakeisti išsiųstą vektorių? Jei taip, įveskite naują "<<linearCode.getN()<<" simbolių ilgio dvejetainį vektorių. Jei ne, įveskite bet kokį kitą tekstą: "<<endl;
         cin>>changedVectorText;
         cout<<endl;
         if(checkIsVectorTextCorrectFormat(changedVectorText, linearCode.getN())) {
@@ -187,7 +187,7 @@ void Scenarios::runVectorScenario() {
 
 void Scenarios::runTextScenario() {
     string text;
-    cout<<"Įveskite tekstą (gali buti kelios eilutės). Baigę, įveskite tuščią eilutę:"<<endl;
+    cout<<"Įveskite tekstą (gali būti kelios eilutės). Baigę, įveskite tuščią eilutę:"<<endl;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     string line;
     bool firstLine = true;
@@ -219,7 +219,7 @@ void Scenarios::runImageScenario() {
     string path;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     while(true) {
-        cout<<"Įveskite nuotraukos adresą jūsų kompiuteryje: ";
+        cout<<"Įveskite 24 bitų BMP paveikslėlio kelią jūsų kompiuteryje: ";
         getline(cin, path);
         if(path.size() >= 2 && path.front() == '"' && path.back() == '"') {
             path = path.substr(1, path.size() - 2);
@@ -236,7 +236,7 @@ void Scenarios::runImageScenario() {
         }
         int bitsPerPixel = (unsigned char)bytes[28] + (unsigned char)bytes[29] * 256;
         if(bitsPerPixel != 24) { 
-            cout<<"Failas nėra 24-ių bitų"<<endl;
+            cout<<"Failas nėra 24 bitų BMP"<<endl;
             continue;
         }
         int pixelOffset = (unsigned char)bytes[10]
@@ -265,7 +265,7 @@ void Scenarios::runImageScenario() {
         cout<<endl;
         cout<<"Originali nuotrauka: "<<path.c_str()<<endl;
         cout<<"Nuotrauka, siųsta nekoduojant: "<<pathWithoutCode.c_str()<<endl;
-        cout<<"Nuotrauka, siųsta koduojan: "<<pathWithoutCode.c_str()<<endl;
+        cout<<"Nuotrauka, siųsta koduojant: "<<pathWithCode.c_str()<<endl;
         cout<<endl;
         break;
     }
@@ -274,7 +274,7 @@ void Scenarios::runImageScenario() {
 void Scenarios::runScenarios() {
     string choice;
     while(true) {
-        cout<<"Įveskite, kurį scenarijų (1, 2 ar 3) norite vykdyti. Norint nutraukti scenarijus, spauskite bet kokį kitą simboli: ";
+        cout<<"Įveskite, kurį scenarijų (1, 2 ar 3) norite vykdyti. Norėdami baigti, įveskite bet kokį kitą simbolį: ";
         cin>>choice;
         cout<<endl;
 

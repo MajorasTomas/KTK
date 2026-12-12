@@ -8,7 +8,7 @@ using namespace std;
 
 void Initialization::inputK() {
     while(true){
-        cout<<"Iveskite tiesinio kodo dimensija k (k > 0): ";
+        cout<<"Įveskite tiesinio kodo dimensiją k (k > 0): ";
         cin>>k;
         cout<<endl;
         if(k > 0) break;
@@ -17,7 +17,7 @@ void Initialization::inputK() {
 
 void Initialization::inputN() {
     while(true){
-        cout<<"Iveskite tiesinio kodo ilgi n (n >= k): ";
+        cout<<"Įveskite tiesinio kodo ilgį n (n >= k): ";
         cin>>n;
         cout<<endl;
         if(n >= k) break;
@@ -27,15 +27,15 @@ void Initialization::inputN() {
 void Initialization::inputA() {
     if(n > k) {
         string check;
-        cout<<"Jei norite patys ivesti standartinio pavidalo generuojancios matricos narius, spauskite 1. Jei norite ja sugeneruoti automatiskai spauskite bet koki kita simboli: ";
+        cout<<"Jei norite patys įvesti standartinio pavidalo generuojančios matricos narius, įveskite 1. Jei norite ją sugeneruoti automatiškai, įveskite bet kokį kitą simbolį: ";
         cin>>check;
         if(check == "1") {
-            cout<<"Iveskite standartinio pavidalo generuojancios matricos " << k << " eiluciu, likusiu " << n-k << " stulpeliu narius (bus imamos ivestu skaiciu mod 2 reiksmes)" << endl;
+            cout<<"Įveskite standartinio pavidalo generuojančios matricos paskutinių " << n-k << " stulpelių narius (bus imamos įvestų skaičių mod 2 reikšmės)" << endl;
             for(int i=0; i<k; i++) {
                 vector<int> row;
                 for(int j=k; j<n; j++) {
                     int val;
-                    cout<<"Iveskite " << i+1 << "-osios eilutes " << j+1 << "-aji nari: ";
+                    cout<<"Įveskite " << i+1 << "-osios eilutės " << j+1 << "-ąjį narį: ";
                     cin>>val;
                     cout<<endl;
                     val = abs(val % q);
@@ -61,7 +61,7 @@ void Initialization::inputA() {
 
 void Initialization::inputEp() {
     while(true){
-        cout<<"Iveskite simbolio iskraipymo kanalu tikimybe ep (0 <= ep <= 1): ";
+        cout<<"Įveskite simbolio iškraipymo kanale tikimybę ep (0 <= ep <= 1): ";
         string input;
         cin>>input;
         cout<<endl;
@@ -79,12 +79,12 @@ void Initialization::inputEp() {
             }
         } catch(...) {}
 
-        cout<<"Neteisinga reiksme. ep turi buti skaicius nuo 0 iki 1 (pvz. 0.05 arba 0,05)"<<endl;
+        cout<<"Neteisinga reikšmė. ep turi būti skaičius nuo 0 iki 1 (pvz., 0.05 arba 0,05)"<<endl;
     }
 }
 
 void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode) {
-    cout<<"Jusu (" << linearCode.getK() << ", " << linearCode.getN() << ") generuojanti standartinio pavidalo matrica: "<<endl;
+    cout<<"Jūsų " << linearCode.getK() << " × " << linearCode.getN() << " standartinio pavidalo generuojanti matrica: "<<endl;
 
     for(int i=0; i<linearCode.getK(); i++) {
         for(int j=0; j<linearCode.getN(); j++) {
@@ -93,7 +93,7 @@ void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode)
         cout<<endl;
     }
 
-    cout<<"Jusu (" << linearCode.getN() - linearCode.getK() << ", " << linearCode.getN() << ") kontroline matrica: "<<endl;
+    cout<<"Jūsų " << linearCode.getN() - linearCode.getK() << " × " << linearCode.getN() << " kontrolinė matrica: "<<endl;
      
     for(int i=0; i<n-k; i++) {
         for(int j=0; j<n; j++) {
@@ -102,7 +102,7 @@ void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode)
         cout<<endl;
     }
 
-    cout<<"Jusu kodo (sindromas, svoris) lentele: " << endl;
+    cout<<"Jūsų kodo sindromų lentelė (sindromas, svoris): " << endl;
     for(const auto& [syndrome, weight] : linearCode.getSyndromeTable()) {
         for(auto symbol : syndrome) {
             cout<<symbol;
@@ -114,7 +114,7 @@ void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode)
 }
 
 void Initialization::printChannelInitializationStatus(Channel& channel) {
-    cout<<"Tikimybe, jog is jusu kanalo iseis klaidingas simbolis yra: "<< channel.getEp() << endl;
+    cout<<"Simbolio iškraipymo kanale tikimybė: "<< channel.getEp() << endl;
     cout<<endl;
 }
 
