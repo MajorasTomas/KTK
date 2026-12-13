@@ -3,11 +3,13 @@
 
 using namespace std;
 
+// Sukuria kanala, kurio atistiktiniu skaiciu generatorius priklauso nuo paleidejo laiko
 Channel::Channel(double ep) : ep(ep), mt(time(nullptr)) {};
 
+// Sukuria kanala, kurio atistiktiniu skaiciu generatorius su sekla, gauta is parametru
 Channel::Channel(double ep, unsigned int seed) : ep(ep), mt(seed) {};
 
-// Grazina kodo klaidos tikymybe ep
+// Grazina kanalo klaidos tikimybe ep
 double Channel::getEp() {
     return ep;
 }
