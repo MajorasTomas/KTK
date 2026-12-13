@@ -37,7 +37,7 @@ void Initialization::inputN() {
     }
 }
 
-// Leidzi ivesti standartines matricos stulpelius po vienetiniu stulpeliu (arba sugenruoti juos automatiskai)
+// Leidzia ivesti standartines matricos stulpelius po vienetiniu stulpeliu (arbasugeneruoti juos automatiskai)
 void Initialization::inputA() {
     if(n > k) {
         string check;
@@ -144,7 +144,7 @@ void Initialization::printChannelInitializationStatus(Channel& channel) {
     cout<<endl;
 }
 
-// Ivykdo tiesinio kodo inicializacija (parametru ivedima)
+// Ivykdo tiesinio kodo inicializacija (parametru ivedima) ir grazina sukurta objekta
 LinearCode Initialization::initializeLinearCode() {
     inputK();
     inputN();
@@ -153,7 +153,7 @@ LinearCode Initialization::initializeLinearCode() {
     return linearCode;
 }
 
-// Ivykdo kanalo inicializacija (klaidos tikimybes ivedima)
+// Ivykdo kanalo inicializacija (klaidos tikimybes ivedima) ir grazina sukurta objekta
 Channel Initialization::initializeChannel() {
     inputEp();
     Channel channel(ep);

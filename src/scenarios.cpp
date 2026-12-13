@@ -8,6 +8,7 @@
 
 using namespace std;
 
+// Sukuria tiesinio kodo ir kanalo objektus
 Scenarios::Scenarios(LinearCode& linearCode, Channel& channel) : linearCode(linearCode), channel(channel) {}
 
 // Vercia vektoriu sudaryta is 1 ir 0 i atitinkama stringa
@@ -67,7 +68,7 @@ string bitsToText(const vector<int>& bits) {
     return text;
 }
 
-// Suskaido vektoriu i vektoriu, kuriame issaugoti vektoriai, kuriu ilgis yra 'pieceLength. Kad visi vektoriai butu vienodo ilgio, gale pridedami liekamieji 0  
+// Suskaido vektoriu i vektoriu, kuriame issaugoti vektoriai, kuriu ilgis yra 'pieceLength. Kad visi vektoriai butu vienodo ilgio, gale pridedami papildomi 0  
 vector<vector<int>> splitIntoPieces(const vector<int>& bits, int pieceLength) {
     vector<vector<int>> output;
     int artificalEndingBitsCount = (pieceLength - bits.size() % pieceLength) % pieceLength;
@@ -108,7 +109,7 @@ std::vector<int> Scenarios::sendBitsWithoutCode(const std::vector<int>& bits) {
     return joinPieces(sentPieces, bits.size());
 }
 
-// Vektorius sudarytas is 1 ir 0 issiunciamas kanalu ji pries tai uzkoduojant
+// Uzkoduotas Vektorius sudarytas is 1 ir 0 issiunciamas kanalu ir paskui dekoduojamas (grazinamas vektorius neturi gale pridetu papildomu 0)
 std::vector<int> Scenarios::sendBitsWithCode(const std::vector<int>& bits) {
     vector<vector<int>> pieces = splitIntoPieces(bits, linearCode.getK());
     vector<vector<int>> encodedPieces;
@@ -130,7 +131,7 @@ std::vector<int> Scenarios::sendBitsWithCode(const std::vector<int>& bits) {
     return joinPieces(decodedMessages, bits.size());
 }
 
-// Patikrina ar ivestas dvejetainis vektorius yra tinkamo formato (atitinka ilgi ir yra sudarytass tik is 1 ir 0) 
+// Patikrina ar ivestas dvejetainis vektorius yra tinkamo formato (atitinka ilgi ir yrasudarytas tik is 1 ir 0) 
 bool checkIsVectorTextCorrectFormat(const string& text, int length) {
     if(text.length() != length) return false;
     for(auto symbol : text) {

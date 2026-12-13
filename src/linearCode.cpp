@@ -2,6 +2,7 @@
 
 using namespace std;
 
+// Sukuria generuojancia matrica, kontroline matrica ir sindromu lentele
 LinearCode::LinearCode(int k, int n, int q, vector<vector<int>> A) : k(k), n(n), q(q), G(k, vector<int>(n, 0)), H(n-k, vector<int>(n, 0)) {
     createGenerationMatrix(A);
     createControlMatrix();
@@ -72,7 +73,7 @@ vector<int> LinearCode::encodeVector(const vector<int>& V) {
     return output;
 }
 
-// Dekoduoja vektoriu naudojant grandinini algoritma - jei vektoriaus sindroams 0 jis grazinamas, o jei ne, tuomet surandamas vienetinis klaidu, kuris pridetas prie jo sumazina vektoriaus sindroma, ir tuomet jis pridedamas. Taip tesiama, kol gaunamas vektorius kurio sindromas 0 ir jis grazinamas
+// Dekoduoja vektoriu naudojant grandinini algoritma - jei vektoriaussindromas 0 jis grazinamas, o jei ne, tuomet surandamas vienetinis klaidu, kuris pridetas prie jo sumazina vektoriaus sindroma, ir tuomet jis pridedamas. Taip tesiama, kol gaunamas vektorius kurio sindromas 0 ir jis grazinamas
 vector<int> LinearCode::decodeVector(const vector<int>& V) {  
     vector<int> decodedVector = V;
     vector<int> syndrome = calculateSyndrome(decodedVector);
@@ -93,13 +94,13 @@ vector<int> LinearCode::decodeVector(const vector<int>& V) {
     return decodedVector;
 }
 
-// Dekoduotas vektorius paverciamas i pranesima paliekant pirmus k simboliu (kadangi koduojant vektoriu jis yra dauginamas is vienetines matricos, tai uzkuodojant vektoriu pirmi k simboliu sutampa su pradiniu pranesimu)
+// Dekoduotas vektorius paverciamas i pranesima paliekant pirmus k simboliu (kadangi koduojant vektoriu jis yra dauginamas is vienetines matricos, taiuzkoduojant vektoriu pirmi k simboliu sutampa su pradiniu pranesimu)
 std::vector<int> LinearCode::decodeVectorToMessage(std::vector<int> V) {
     V.resize(k);
     return V;
 }
 
-// Apskaičiuojami visų dvejetainių 'weight' svorio (ir 'remaining' ilgio pirmoje iteracijoje) vektorių sindromai. Jei visi sindromai lentelėję turi gauna jiems priskirtus svorius, funkcija nutraukiama 
+// Apskaičiuojami visų dvejetainių 'weight' svorio (ir 'remaining' ilgio pirmoje iteracijoje) vektorių sindromai. Jei visi sindromailenteleje turi gauna jiems priskirtus svorius, funkcija nutraukiama 
 void LinearCode::recursionWeightN(vector<int> A, int weight, int remaining, int start) {
     if(remaining == 0) {
         vector<int> result = calculateSyndrome(A);
