@@ -42,7 +42,7 @@ vector<int> findMistakesIndexes(const vector<int>& encodedVector, const vector<i
 
 vector<int> textToBits(const string& text) {
     vector<int> bits;
-    for(unsigned char c : text) {
+    for(char c : text) {
         for(int i=7; i>=0; i--) {
             bits.push_back((c >> i) & 1);
         }
@@ -57,7 +57,7 @@ string bitsToText(const vector<int>& bits) {
         for(int j=0; j<8; j++) {
             byte = byte * 2 + bits[i+j];
         }
-        text += (unsigned char)byte;
+        text += (char)byte;
     }
     return text;
 }
