@@ -17,11 +17,7 @@ const unsigned int seed = 1234;
 
 mt19937 mt(seed);
 
-string toExcelNumber(double value) {
-    string text = to_string(value);
-    return text;
-}
-
+// Sugeneruoja 'length' ilgio vektoriu kuriame yra 1 ir 0
 vector<int> randomBits(int length) {
     uniform_int_distribution<int> distribution(0, 1);
     vector<int> bits;
@@ -31,6 +27,7 @@ vector<int> randomBits(int length) {
     return bits;
 }
 
+// Apskaiciuoja padarytu klaidu santyki uzkodavus teksta klaidas taisanciu kodu ir ji dekodavus 
 double measureErrorRate(LinearCode& code, Channel& channel, int k) {
     long long blocks = (message_bits_number + k - 1) / k;
     long long wrongBits = 0;
@@ -47,6 +44,7 @@ double measureErrorRate(LinearCode& code, Channel& channel, int k) {
     return (double)wrongBits / (blocks * k);
 }
 
+// Apskaiciuoja vektoriaus mediana
 double median(vector<double> values) {
     sort(values.begin(), values.end());
     int size = values.size();
@@ -83,9 +81,9 @@ int main() {
                 double minRate = errorRates[0];
                 double maxRate = errorRates[errorRates.size() - 1];
 
-                heatmap[n][k] = toExcelNumber(med);
-                fout << toExcelNumber(ep) << "," << n << "," << k << "," << toExcelNumber(med) << ","
-                         << toExcelNumber(minRate) << "," << toExcelNumber(maxRate) << endl;
+                heatmap[n][k] = to_string(med);
+                fout << to_string(ep) << "," << n << "," << k << "," << to_string(med) << ","
+                         << to_string(minRate) << "," << to_string(maxRate) << endl;
 
                 cout << "ep=" << ep << " n=" << n << " k=" << k << " median=" << med << endl;
             }

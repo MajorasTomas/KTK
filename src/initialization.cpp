@@ -7,6 +7,7 @@
 
 using namespace std;
 
+// Leidzia ivesti kodo dimensija
 void Initialization::inputK() {
     while(true){
         cout<<"Įveskite tiesinio kodo dimensiją k (k > 0): ";
@@ -21,6 +22,7 @@ void Initialization::inputK() {
     }
 }
 
+// Leidzia ivesti kodo ilgi
 void Initialization::inputN() {
     while(true){
         cout<<"Įveskite tiesinio kodo ilgį n (n >= k): ";
@@ -35,6 +37,7 @@ void Initialization::inputN() {
     }
 }
 
+// Leidzi ivesti standartines matricos stulpelius po vienetiniu stulpeliu (arba sugenruoti juos automatiskai)
 void Initialization::inputA() {
     if(n > k) {
         string check;
@@ -72,6 +75,7 @@ void Initialization::inputA() {
     }
 }
 
+// Leidzia ivesti ep 
 void Initialization::inputEp() {
     while(true){
         cout<<"Įveskite simbolio iškraipymo kanale tikimybę ep (0 <= ep <= 1): ";
@@ -103,6 +107,7 @@ void Initialization::inputEp() {
     }
 }
 
+// Atspausdina generuojancia matrica, kontroline matrica ir sindromu lentele po tiesinio kodo inicializacijos 
 void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode) {
     cout<<"Jūsų " << linearCode.getK() << " × " << linearCode.getN() << " standartinio pavidalo generuojanti matrica: "<<endl;
 
@@ -133,11 +138,13 @@ void Initialization::printLinearCodeInitializationStatus(LinearCode& linearCode)
     }
 }
 
+// Atspausdina ep reiksme po kanalo inicializacijos 
 void Initialization::printChannelInitializationStatus(Channel& channel) {
     cout<<"Simbolio iškraipymo kanale tikimybė: "<< channel.getEp() << endl;
     cout<<endl;
 }
 
+// Ivykdo tiesinio kodo inicializacija (parametru ivedima)
 LinearCode Initialization::initializeLinearCode() {
     inputK();
     inputN();
@@ -146,6 +153,7 @@ LinearCode Initialization::initializeLinearCode() {
     return linearCode;
 }
 
+// Ivykdo kanalo inicializacija (klaidos tikimybes ivedima)
 Channel Initialization::initializeChannel() {
     inputEp();
     Channel channel(ep);

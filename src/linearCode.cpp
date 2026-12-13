@@ -8,6 +8,7 @@ LinearCode::LinearCode(int k, int n, int q, vector<vector<int>> A) : k(k), n(n),
     createSyndromeTable();
 }
 
+// Sukuria generuojancia matrica, A atitinka nevienetinius matricos stulpelius  
 void LinearCode::createGenerationMatrix(vector<vector<int>> A) {
     for(int i=0; i<k; i++) {
         for(int j=0; j<k; j++) {
@@ -26,6 +27,7 @@ void LinearCode::createGenerationMatrix(vector<vector<int>> A) {
     }
 }
 
+// Sukuria kontroline matrica, po to kai jau egzistuoja generuojanti matrica
 void LinearCode::createControlMatrix() {
     for(int i=0; i<k; i++) {
         for(int j=0; j<n-k; j++) {
@@ -44,6 +46,7 @@ void LinearCode::createControlMatrix() {
     }
 }
 
+// Apskaiciuoja vektoriaus sindroma, padauginant kontroline matrica is ivesties (ilgio n) vektoriaus 
 vector<int> LinearCode::calculateSyndrome(const vector<int>& V) {
     vector<int> output;
     for(int i=0; i<n-k; i++) {
@@ -56,6 +59,7 @@ vector<int> LinearCode::calculateSyndrome(const vector<int>& V) {
     return output;
 }
 
+// Uzkoduoja vektoriu padauginant ivesties (ilgio k) vektoriu is generuojancios matricos 
 vector<int> LinearCode::encodeVector(const vector<int>& V) {
     vector<int> output;
     for(int i=0; i<n; i++) {
@@ -68,6 +72,7 @@ vector<int> LinearCode::encodeVector(const vector<int>& V) {
     return output;
 }
 
+// Dekoduoja vektoriu naudojant grandinini algoritma - jei vektoriaus sindroams 0 jis grazinamas, o jei ne, tuomet surandamas vienetinis klaidu, kuris pridetas prie jo sumazina vektoriaus sindroma, ir tuomet jis pridedamas. Taip tesiama, kol gaunamas vektorius kurio sindromas 0 ir jis grazinamas
 vector<int> LinearCode::decodeVector(const vector<int>& V) {  
     vector<int> decodedVector = V;
     vector<int> syndrome = calculateSyndrome(decodedVector);
@@ -88,11 +93,13 @@ vector<int> LinearCode::decodeVector(const vector<int>& V) {
     return decodedVector;
 }
 
+// Dekoduotas vektorius paverciamas i pranesima paliekant pirmus k simboliu (kadangi koduojant vektoriu jis yra dauginamas is vienetines matricos, tai uzkuodojant vektoriu pirmi k simboliu sutampa su pradiniu pranesimu)
 std::vector<int> LinearCode::decodeVectorToMessage(std::vector<int> V) {
     V.resize(k);
     return V;
 }
 
+// Apskaičiuojami visų dvejetainių 'weight' svorio (ir 'remaining' ilgio pirmoje iteracijoje) vektorių sindromai. Jei visi sindromai lentelėję turi gauna jiems priskirtus svorius, funkcija nutraukiama 
 void LinearCode::recursionWeightN(vector<int> A, int weight, int remaining, int start) {
     if(remaining == 0) {
         vector<int> result = calculateSyndrome(A);
@@ -109,6 +116,7 @@ void LinearCode::recursionWeightN(vector<int> A, int weight, int remaining, int 
     }
 }
 
+// Suformuojama sindromo lentelėje recursionWeightN() funkcijos pagalba, ją leidžiant su skirtingais svoriais nuo 1 iki n
 void LinearCode::createSyndromeTable() {
     syndromeCount = 1;
     for(int i=0; i<n-k; i++) {
@@ -122,26 +130,32 @@ void LinearCode::createSyndromeTable() {
     }
 }
 
+// Grazina generuojancios matricos irasa i-oje eiluteje ir j-ame stulpelyje 
 int LinearCode::getGenerationMatrixEntry(int i, int j) {
     return G[i][j];
 }
 
+// Grazina kontrolines matricos irasa i-oje eiluteje ir j-ame stulpelyje 
 int LinearCode::getControlMatrixEntry(int i, int j) {
     return H[i][j];
 }
 
+// Grazina kodo ilgi
 int LinearCode::getN() {
     return n;
 }
 
+// Grazina kodo dimensija
 int LinearCode::getK() {
     return k;
 }
 
+// Grazina sindromo lenteles dydi
 int LinearCode::getSyndromeCount() {
     return syndromeCount;
 }
 
+// Grazina sindromo lentele
 const map<vector<int>, int>& LinearCode::getSyndromeTable() {
     return syndromeTable;
 }

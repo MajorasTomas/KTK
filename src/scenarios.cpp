@@ -10,6 +10,7 @@ using namespace std;
 
 Scenarios::Scenarios(LinearCode& linearCode, Channel& channel) : linearCode(linearCode), channel(channel) {}
 
+// Vercia vektoriu sudaryta is 1 ir 0 i atitinkama stringa
 string vectorToString(const vector<int>& v) {
     string text = "";
     for(auto symbol : v) {
@@ -18,6 +19,7 @@ string vectorToString(const vector<int>& v) {
     return text;
 }
 
+// Vercia stringa sudaryta is 1 ir 0 i atitinkama vektoriu
 vector<int> stringToVector(const string& text) {
     vector<int> result;
     for(auto symbol : text) {
@@ -30,6 +32,7 @@ vector<int> stringToVector(const string& text) {
     return result;
 }
 
+// Suranda kuriuose kanalu siusto vektoriaus bituose buvo padarytos klaidos
 vector<int> findMistakesIndexes(const vector<int>& encodedVector, const vector<int>& sentVector) {
     vector<int> result;
     for(int i=0; i<encodedVector.size(); i++) {
@@ -40,6 +43,7 @@ vector<int> findMistakesIndexes(const vector<int>& encodedVector, const vector<i
     return result;
 }
 
+// Pavercia teksta i vektoriu sudaryta is teksto bitu reprezentacijos (is 1 ir 0)   
 vector<int> textToBits(const string& text) {
     vector<int> bits;
     for(char c : text) {
@@ -50,6 +54,7 @@ vector<int> textToBits(const string& text) {
     return bits;
 }
 
+// Pavercia vektoriu sudaryta is 1 ir 0 i tekstine reprezentacija
 string bitsToText(const vector<int>& bits) {
     string text;
     for(int i=0; i<bits.size(); i+=8) {
@@ -62,6 +67,7 @@ string bitsToText(const vector<int>& bits) {
     return text;
 }
 
+// Suskaido vektoriu i vektoriu, kuriame issaugoti vektoriai, kuriu ilgis yra 'pieceLength. Kad visi vektoriai butu vienodo ilgio, gale pridedami liekamieji 0  
 vector<vector<int>> splitIntoPieces(const vector<int>& bits, int pieceLength) {
     vector<vector<int>> output;
     int artificalEndingBitsCount = (pieceLength - bits.size() % pieceLength) % pieceLength;
@@ -80,6 +86,7 @@ vector<vector<int>> splitIntoPieces(const vector<int>& bits, int pieceLength) {
     return output;
 }
 
+// Vektorius sudarytas is vektoriu kuriame yra vienodo ilgio vektoriai sudaryti tik is 1 ir 0 yra sujungiamas i viena ilga vektoriu. Skaidant vektoriu gale dirbtinai prideti liekamieji 0 atgal i sujungta vektoriu neitraukiami
 vector<int> joinPieces(const vector<vector<int>>& pieces, int originalLength) {
     vector<int> output;
     for(int i=0; i<pieces.size(); i++) {
@@ -91,6 +98,7 @@ vector<int> joinPieces(const vector<vector<int>>& pieces, int originalLength) {
     return output;
 }
 
+// Vektorius sudarytas is 1 ir 0 issiunciamas kanalu jo nekoduojant
 std::vector<int> Scenarios::sendBitsWithoutCode(const std::vector<int>& bits) {
     vector<vector<int>> pieces = splitIntoPieces(bits, linearCode.getK());
     vector<vector<int>> sentPieces;
@@ -100,6 +108,7 @@ std::vector<int> Scenarios::sendBitsWithoutCode(const std::vector<int>& bits) {
     return joinPieces(sentPieces, bits.size());
 }
 
+// Vektorius sudarytas is 1 ir 0 issiunciamas kanalu ji pries tai uzkoduojant
 std::vector<int> Scenarios::sendBitsWithCode(const std::vector<int>& bits) {
     vector<vector<int>> pieces = splitIntoPieces(bits, linearCode.getK());
     vector<vector<int>> encodedPieces;
@@ -121,6 +130,7 @@ std::vector<int> Scenarios::sendBitsWithCode(const std::vector<int>& bits) {
     return joinPieces(decodedMessages, bits.size());
 }
 
+// Patikrina ar ivestas dvejetainis vektorius yra tinkamo formato (atitinka ilgi ir yra sudarytass tik is 1 ir 0) 
 bool checkIsVectorTextCorrectFormat(const string& text, int length) {
     if(text.length() != length) return false;
     for(auto symbol : text) {
@@ -129,6 +139,7 @@ bool checkIsVectorTextCorrectFormat(const string& text, int length) {
     return true;
 }
 
+// Simuliuoja 1 scenariju, kur vartotojas gali kanalu issiusti k ilgio vektoriu
 void Scenarios::runVectorScenario() {
     while(true) {
         string messageText;
@@ -186,6 +197,7 @@ void Scenarios::runVectorScenario() {
     }    
 }
 
+// Simuliuoja 2 scenariju, kur vartotojas gali kanalu issiusti norimo ilgio teksta su keliomis netusciomis eilutemis
 void Scenarios::runTextScenario() {
     string text;
     cout<<"Įveskite tekstą (gali būti kelios eilutės). Baigę, įveskite tuščią eilutę:"<<endl;
@@ -216,6 +228,7 @@ void Scenarios::runTextScenario() {
     cout<<endl;
 }
 
+// Simuliuoja 3 scenariju, kur vartotojas gali kanalu issiusti nuotrauka, 24 bitu BMP nuotrauka
 void Scenarios::runImageScenario() {
     string path;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -276,6 +289,7 @@ void Scenarios::runImageScenario() {
     }
 }
 
+// Realizuoja vartotojo sasaja konsoleje, kuri vartotojui leidzia pasirinkti scenarijus ir vykdyti juos kiek nori kartu
 void Scenarios::runScenarios() {
     string choice;
     while(true) {
