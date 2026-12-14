@@ -44,6 +44,17 @@ vector<int> findMistakesIndexes(const vector<int>& encodedVector, const vector<i
     return result;
 }
 
+// Suranda kuriuose kanalu siusto vektoriaus bituose buvo padarytos klaidos
+vector<int> findMistakesStringIndexes(const string& originalMessage, const string& receivedMessage) {
+    vector<int> result;
+    for(int i=0; i<originalMessage.length(); i++) {
+        if(originalMessage[i] != receivedMessage[i]) {
+            result.push_back(i);
+        }  
+    }
+    return result;
+}
+
 // Pavercia teksta i vektoriu sudaryta is teksto bitu reprezentacijos (is 1 ir 0)   
 vector<int> textToBits(const string& text) {
     vector<int> bits;
@@ -193,6 +204,16 @@ void Scenarios::runVectorScenario() {
         vector<int> decodedMessage = linearCode.decodeVectorToMessage(decodedVector);
         string decodedMessageText = vectorToString(decodedMessage);
         cout<<"Dekoduotas pranešimas: "<<decodedMessageText<<endl;
+
+        vector<int> mistakesStringIndexes = findMistakesStringIndexes(messageText, decodedMessageText);
+        cout<<"Klaidų pranešime skaičius: "<< mistakesStringIndexes.size();
+        if(mistakesStringIndexes.size() > 0) {
+            cout<<", klaidų pozicijos: ";
+            for(auto index : mistakesStringIndexes) {
+               cout<<index+1<<" ";  
+            }
+            cout<<endl;
+        }
         cout<<endl;
         break;
     }    
