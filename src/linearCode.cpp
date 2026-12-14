@@ -73,7 +73,9 @@ vector<int> LinearCode::encodeVector(const vector<int>& V) {
     return output;
 }
 
-// Dekoduoja vektoriu naudojant grandinini algoritma - jei vektoriaussindromas 0 jis grazinamas, o jei ne, tuomet surandamas vienetinis klaidu, kuris pridetas prie jo sumazina vektoriaus sindroma, ir tuomet jis pridedamas. Taip tesiama, kol gaunamas vektorius kurio sindromas 0 ir jis grazinamas
+// Dekoduoja vektoriu grandininiu (step-by-step) algoritmu: paeiliui kiekvienai pozicijai i = 1..n prie vektoriaus pridedamas vektorius e_i
+// (vienas vienetas i-oje pozicijoje). Jei gauto vektoriaus sindroma atitinkantis lyderio svoris lenteleje mazesnis, vektorius pakeiciamas.
+// Baigiama, kai gautas svoris tampa 0 - tada yra grazinamas dekoduota n ilgio kodo zodis
 vector<int> LinearCode::decodeVector(const vector<int>& V) {  
     vector<int> decodedVector = V;
     vector<int> syndrome = calculateSyndrome(decodedVector);
@@ -100,7 +102,7 @@ std::vector<int> LinearCode::decodeVectorToMessage(std::vector<int> V) {
     return V;
 }
 
-// Apskaičiuojami visų dvejetainių 'weight' svorio (ir 'remaining' ilgio pirmoje iteracijoje) vektorių sindromai. Jei visi sindromailenteleje turi gauna jiems priskirtus svorius, funkcija nutraukiama 
+// Apskaičiuojami visų dvejetainiu 'weight' svorio (ir 'remaining' ilgio pirmoje iteracijoje) vektorių sindromai. Jei visi sindromai lenteleje turi jiems priskirtus svorius, funkcija nutraukiama 
 void LinearCode::recursionWeightN(vector<int> A, int weight, int remaining, int start) {
     if(remaining == 0) {
         vector<int> result = calculateSyndrome(A);

@@ -2,7 +2,7 @@
 #include <windows.h>
 #include <fstream>
 #include <filesystem>
-#include <iterator>
+#include <sstream>
 #include <iostream>
 #include <limits>
 
@@ -244,7 +244,9 @@ void Scenarios::runImageScenario() {
             cout<<"Nepavyko atidaryti failo"<<endl;
             continue;
         }
-        string bytes((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
+        stringstream buffer;
+        buffer << file.rdbuf();
+        string bytes = buffer.str();
         if(bytes.size() < 54 || bytes[0] != 'B' || bytes[1] != 'M') { 
             cout<<"Failas nėra BMP formato"<<endl;
             continue;
