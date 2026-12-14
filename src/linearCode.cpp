@@ -96,7 +96,7 @@ vector<int> LinearCode::decodeVector(const vector<int>& V) {
     return decodedVector;
 }
 
-// Dekoduotas vektorius paverciamas i pranesima paliekant pirmus k simboliu (kadangi koduojant vektoriu jis yra dauginamas is vienetines matricos, taiuzkoduojant vektoriu pirmi k simboliu sutampa su pradiniu pranesimu)
+// Dekoduotas vektorius paverciamas i pranesima paliekant pirmus k simboliu (kadangi koduojant vektoriu jis yra dauginamas is vienetines matricos, tai uzkoduojant vektoriu pirmi k simboliu sutampa su pradiniu pranesimu)
 std::vector<int> LinearCode::decodeVectorToMessage(std::vector<int> V) {
     V.resize(k);
     return V;

@@ -234,7 +234,7 @@ void Scenarios::runImageScenario() {
     string path;
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     while(true) {
-        cout<<"Įveskite 24 bitų BMP paveikslėlio kelią jūsų kompiuteryje: ";
+        cout<<"Įveskite 24 bitų BMP paveikslėlio adresą jūsų kompiuteryje: ";
         getline(cin, path);
         if(path.size() >= 2 && path.front() == '"' && path.back() == '"') {
             path = path.substr(1, path.size() - 2);
